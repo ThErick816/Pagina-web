@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Fotografía</title>
+    <!-- Carga de Font Awesome para los iconos de redes sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff; /* Fondo blanco */
+            color: #333333; /* Color de texto principal (gris oscuro) */
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en los enlaces del menú */
+        }
+
+        /* Encabezado Fijo */
+        header {
+            position: fixed; /* Fija el encabezado en la parte superior */
+            top: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Sombra sutil */
+            z-index: 1000; /* Asegura que el encabezado esté por encima de otros elementos */
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: space-between; /* Alinea el logo a la izquierda y el menú a la derecha */
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem; /* Espacio entre los elementos del menú */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333333;
+            font-weight: bold;
+            transition: color 0.3s; /* Transición suave para el cambio de color */
+        }
+
+        nav ul li a:hover {
+            color: #888888; /* Color gris más claro al pasar el ratón */
+        }
+
+        /* Contenido Principal */
+        main {
+            padding-top: 80px; /* Espacio para el encabezado fijo */
+        }
+
+        /* Sección de Inicio */
+        #inicio {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Ocupa toda la altura de la pantalla */
+            text-align: center;
+            background-color: #f4f4f4; /* Fondo gris claro */
+        }
+
+        #inicio h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+
+        #inicio p {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #333333;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #555555; /* Color más claro al pasar el ratón */
+        }
+
+        /* Sección de Galería */
+        #galeria {
+            padding: 4rem 2rem;
+        }
+
+        #galeria h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Cuadrícula responsiva */
+            gap: 1rem; /* Espacio entre las imágenes */
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 5px;
+        }
+
+        /* Sección de Contacto */
+        #contacto {
+            padding: 4rem 2rem;
+            background-color: #f4f4f4; /* Fondo gris claro */
+        }
+
+        #contacto h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .formulario-contacto {
+            max-width: 600px; /* Ancho máximo del formulario */
+            margin: 0 auto;
+        }
+
+        .formulario-contacto input,
+        .formulario-contacto textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .formulario-contacto button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #333333;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .formulario-contacto button:hover {
+            background-color: #555555;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: #333333;
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #888888;
+        }
+
+        /* Diseño Responsivo */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Oculta el menú en pantallas pequeñas. Se puede mejorar con un menú de hamburguesa. */
+            }
+            #inicio h1 {
+                font-size: 3rem;
+            }
+            #inicio p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <nav>
+            <div class="logo">Mi Nombre</div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        <!-- Sección de Inicio -->
+        <section id="inicio">
+            <h1>Mi Nombre</h1>
+            <p>Fotógrafo Profesional</p>
+            <a href="#galeria" class="cta-button">Ver Portafolio</a>
+        </section>
+
+        <!-- Sección de Galería -->
+        <section id="galeria">
+            <h2>Galería</h2>
+            <div class="galeria-grid">
+                <!-- Imágenes de muestra. Reemplaza las URL con tus propias imágenes. -->
+                <img src="https://picsum.photos/400/300?random=1" alt="Foto de muestra 1">
+                <img src="https://picsum.photos/400/300?random=2" alt="Foto de muestra 2">
+                <img src="https://picsum.photos/400/300?random=3" alt="Foto de muestra 3">
+                <img src="https://picsum.photos/400/300?random=4" alt="Foto de muestra 4">
+                <img src="https://picsum.photos/400/300?random=5" alt="Foto de muestra 5">
+                <img src="https://picsum.photos/400/300?random=6" alt="Foto de muestra 6">
+                <img src="https://picsum.photos/400/300?random=7" alt="Foto de muestra 7">
+                <img src="https://picsum.photos/400/300?random=8" alt="Foto de muestra 8">
+                <img src="https://picsum.photos/400/300?random=9" alt="Foto de muestra 9">
+                <img src="https://picsum.photos/400/300?random=10" alt="Foto de muestra 10">
+            </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form class="formulario-contacto" action="#" method="POST">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+                <textarea name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2024 Mi Nombre. Todos los derechos reservados.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script para el desplazamiento suave -->
+    <script>
+        // Selecciona todos los enlaces que apuntan a un ancla (#)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); // Previene el comportamiento por defecto del enlace
+
+                // Obtiene el elemento al que se quiere desplazar y realiza el desplazamiento suave
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
